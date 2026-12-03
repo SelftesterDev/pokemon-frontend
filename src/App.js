@@ -4,7 +4,11 @@ import PokemonCard from './components/PokemonCard';
 import FilterBar from './components/FilterBar';
 import LoadingSpinner from './components/LoadingSpinner';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+// The backend is reached on the host that served the page; localhost is the viewer's own machine.
+export const getApiBaseUrl = (envUrl, location) =>
+  envUrl || `${location.protocol}//${location.hostname}:3001`;
+
+const API_BASE_URL = getApiBaseUrl(process.env.REACT_APP_API_URL, window.location);
 
 function App() {
   const [pokemons, setPokemons] = useState([]);
