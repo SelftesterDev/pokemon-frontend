@@ -4,7 +4,8 @@ import PokemonCard from './components/PokemonCard';
 import FilterBar from './components/FilterBar';
 import LoadingSpinner from './components/LoadingSpinner';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+// Browser fetches run on the viewer's machine, so the default must name the serving host, not localhost.
+const API_BASE_URL = process.env.REACT_APP_API_URL || `http://${window.location.hostname}:3001`;
 
 function App() {
   const [pokemons, setPokemons] = useState([]);
