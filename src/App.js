@@ -4,7 +4,8 @@ import PokemonCard from './components/PokemonCard';
 import FilterBar from './components/FilterBar';
 import LoadingSpinner from './components/LoadingSpinner';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+// Backend is published on port 3001 of the host that serves this page.
+const API_BASE_URL = process.env.REACT_APP_API_URL || `${window.location.protocol}//${window.location.hostname}:3001`;
 
 function App() {
   const [pokemons, setPokemons] = useState([]);
