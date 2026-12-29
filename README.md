@@ -149,7 +149,7 @@ The application adapts to different screen sizes:
 
 ## Environment Variables
 
-- `REACT_APP_API_URL` - Backend API URL (default: http://localhost:3001)
+- `REACT_APP_API_URL` - Backend API URL (default: `http://<page host>:3001`, i.e. `http://localhost:3001` when the page is opened on localhost)
 
 ## Browser Support
 
